@@ -144,7 +144,19 @@ describe("Command", () => {
       // Use relative path from test directory to fixtures
       const fileObject = await command.resolveThemeFileName("./fixtures/simple-theme.yaml", cwd)
       assert.ok(fileObject instanceof FileObject || fileObject.constructor.name === "FileObject")
+      assert.equal(fileObject.path, path.join(__dirname, "fixtures", "simple-theme.yaml"))
       assert.ok(await fileObject.exists)
+    })
+
+    it("resolves parent-relative and absolute paths outside the command directory", async() => {
+      const cwd = new DirectoryObject(path.join(__dirname, "helpers"))
+      const command = new Command({cwd, packageJson: {}})
+      const expected = path.join(__dirname, "fixtures", "simple-theme.yaml")
+
+      for(const input of ["../fixtures/simple-theme.yaml", expected]) {
+        const file = await command.resolveThemeFileName(input, cwd)
+        assert.equal(file.path, expected)
+      }
     })
 
     it("throws Sass error for non-existent file", async() => {

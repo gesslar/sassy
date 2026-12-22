@@ -22,23 +22,23 @@ export default defineConfig({
       sidebar: [
         {
           label: "Quick Start",
-          autogenerate: {directory: "quick-start"},
+          items: [{autogenerate: {directory: "quick-start"}}],
         },
         {
           label: "Diving Deeper",
-          autogenerate: {directory: "diving-deeper"},
+          items: [{autogenerate: {directory: "diving-deeper"}}],
         },
         {
           label: "Reference",
-          autogenerate: {directory: "reference"},
+          items: [{autogenerate: {directory: "reference"}}],
         },
         {
           label: "Theme School",
-          autogenerate: {directory: "theme-school"},
+          items: [{autogenerate: {directory: "theme-school"}}],
         },
         {
           label: "Hacking",
-          autogenerate: {directory: "hacking"},
+          items: [{autogenerate: {directory: "hacking"}}],
         },
         {
           label: "More",

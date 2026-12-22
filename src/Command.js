@@ -1,8 +1,7 @@
-import {FileSystem, Sass} from "@gesslar/toolkit"
+import {FileObject, Sass} from "@gesslar/toolkit"
 
 /**
  * @import {DirectoryObject} from "@gesslar/toolkit"
- * @import {FileObject} from "@gesslar/toolkit"
  * @import {Cache} from "@gesslar/toolkit"
  */
 
@@ -231,9 +230,7 @@ export default class Command {
    * @throws {Sass} If the file does not exist
    */
   async resolveThemeFileName(fileName, cwd) {
-    fileName = FileSystem.relativeOrAbsolutePath(cwd.path, fileName)
-
-    const fileObject = cwd.getFile(fileName)
+    const fileObject = new FileObject(fileName, cwd)
 
     if(!await fileObject.exists)
       throw Sass.new(`No such file '${fileObject.relativeTo(cwd)}'`)
